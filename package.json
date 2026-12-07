@@ -1,0 +1,12 @@
+{
+  "name": "litbuy-link-converter",
+  "version": "1.0.0",
+  "description": "Convert Weidian and shopping-agent item links to LitBuy product links. Zero dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "keywords": ["weidian", "litbuy", "shopping-agent", "link-converter"],
+  "homepage": "https://litbuyfinds.io/guides/how-to-use-litbuy-agent-links"
+}
