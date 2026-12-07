@@ -6,7 +6,15 @@
   "main": "index.js",
   "private": true,
   "license": "MIT",
-  "scripts": { "test": "node --test" },
-  "keywords": ["weidian", "litbuy", "shopping-agent", "link-converter"],
+  "scripts": {
+    "test": "node --test",
+    "pack": "./pack.sh"
+  },
+  "keywords": [
+    "weidian",
+    "litbuy",
+    "shopping-agent",
+    "link-converter"
+  ],
   "homepage": "https://litbuyfinds.io/guides/how-to-use-litbuy-agent-links"
 }

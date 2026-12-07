@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LitBuy Link Converter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>LitBuy Link Converter</h1>
+  <label for="input">Weidian or agent link</label>
+  <textarea id="input" rows="3" placeholder="https://weidian.com/item.html?itemID=…"></textarea>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="row">
+    <button id="open" type="button" disabled>Open on LitBuy</button>
+    <button id="copy" type="button" disabled>Copy link</button>
+  </div>
+  <p class="note">Weidian items only. Links include the LitBuyFinds invite code <strong>SMKS</strong>, which may earn us a referral reward at no cost to you. Nothing is collected or sent anywhere.</p>
+  <p class="note"><a href="https://litbuyfinds.io/guides/how-to-use-litbuy-agent-links" target="_blank" rel="noopener">How it works</a></p>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

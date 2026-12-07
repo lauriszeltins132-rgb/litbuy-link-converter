@@ -38,3 +38,9 @@ test("rejects empty and unreadable input", () => {
     assert.deepEqual(convertToLitBuyLink(text), { ok: false, reason: "unrecognized" }, text);
   }
 });
+
+test("extension/converter.js is an exact copy of index.js", async () => {
+  const { readFile } = await import("node:fs/promises");
+  assert.equal(await readFile("extension/converter.js", "utf8"), await readFile("index.js", "utf8"),
+    "run `npm run pack` after changing index.js");
+});

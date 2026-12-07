@@ -1,0 +1,16 @@
+body { width: 320px; margin: 0; padding: 12px; font: 13px/1.4 system-ui, sans-serif; color: #111; background: #fff; }
+h1 { font-size: 15px; margin: 0 0 8px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; resize: vertical; }
+#status { min-height: 1.4em; margin: 6px 0; word-break: break-all; }
+#status.error { color: #b00020; }
+.row { display: flex; gap: 8px; }
+button { flex: 1; padding: 6px 8px; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+.note { color: #555; font-size: 12px; margin: 8px 0 0; }
+@media (prefers-color-scheme: dark) {
+  body { color: #eee; background: #1e1e1e; }
+  .note { color: #aaa; }
+  #status.error { color: #ff6b81; }
+  a { color: #8ab4f8; }
+}

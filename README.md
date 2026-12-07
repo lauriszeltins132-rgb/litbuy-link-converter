@@ -30,6 +30,15 @@ convertToLitBuyLink("https://item.taobao.com/item.htm?id=1");
 
 `extractWeidianItemId(text)` is exported as well, for when you only need the item ID.
 
+## Browser extension
+
+`extension/` is a Manifest V3 extension for Firefox and Edge. Click the toolbar button on a Weidian or agent item page to get the LitBuy link, or paste a link. It uses only the `activeTab` permission and collects nothing (see [PRIVACY.md](PRIVACY.md)).
+
+- Build the store zip with `./pack.sh`. It copies `index.js` into the extension and writes `dist/litbuy-link-converter-<version>.zip`.
+- To load it unpacked:
+  - Firefox: `about:debugging` → This Firefox → Load Temporary Add-on, then pick `extension/manifest.json`.
+  - Edge: `edge://extensions` → Developer mode → Load unpacked, then pick `extension/`.
+
 ## Tests
 
 ```sh
