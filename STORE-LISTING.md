@@ -75,3 +75,16 @@ Unofficial tool, not affiliated with or endorsed by LitBuy or Weidian.
 - Never use "rep" or "replica" in the listing, the screenshots or replies to reviews.
 - Don't call it "official", and don't use LitBuy's own logo.
 - Don't promise specific amounts ("$500", "40%"): the discount is LitBuy's offer and can change.
+
+## Real-browser QA, 2026-12-08 (these zips, before submission)
+| Check | Firefox 162 (toolbar button, real activeTab) | Edge 158 (chromium zip, unpacked) |
+|---|---|---|
+| Install and permissions | No warnings; `activeTab` only, no origins, data collection `none` | `activeTab` only, no origins |
+| Current-tab detection | Weidian, HipoBuy, KakoBuy `?url=` convert; Taobao reports unsupported; other sites stay idle | Same results; tested with a test-only copy that adds tab access, because Edge grants `activeTab` only on a real toolbar click, which automation can't send |
+| Manual paste | Pass | KakoBuy (other agent's code noted), invalid text, Taobao, a LitBuy link with code FRIEND (kept), Weidian |
+| Copy | "Copied ✓"; clipboard holds the exact link | Same |
+| Open on LitBuy | New tab with the LitBuy link; popup closes | Same |
+| Invite-code toggle | Off gives a link without a code; the choice persists after reopening | Same |
+| Light and dark | Follows the browser theme | Follows the system or browser setting |
+
+Fixed during QA: in Firefox, a broken profile made `localStorage` throw and stopped the popup. Storage errors now fall back to the default (code on), so the popup works anyway.

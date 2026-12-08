@@ -6,7 +6,14 @@ const urlEl = $("url"), notice = $("notice"), openBtn = $("open"), copyBtn = $("
 const include = $("include"), source = $("source");
 
 const PREF = "includeInviteCode";
-include.checked = localStorage.getItem(PREF) !== "false";
+// Storage can throw in Firefox (damaged profile, strict privacy settings): fall back to the default.
+function readPref() {
+  try { return localStorage.getItem(PREF) !== "false"; } catch { return true; }
+}
+function savePref(value) {
+  try { localStorage.setItem(PREF, String(value)); } catch { /* choice lasts for this popup only */ }
+}
+include.checked = readPref();
 let replaceExisting = false; // user chose SMKS over a LitBuy code already in the link
 let url = null;
 
@@ -78,7 +85,7 @@ input.addEventListener("input", () => {
   render();
 });
 include.addEventListener("change", () => {
-  localStorage.setItem(PREF, String(include.checked));
+  savePref(include.checked);
   render();
 });
 
