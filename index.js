@@ -1,5 +1,5 @@
 // Weidian / shopping-agent link → LitBuy product link. Zero dependencies.
-// Source of truth: litbuyfinds.io (src/lib/agent-link-converter.ts, src/lib/weidian-link.ts).
+// Parser shared with litbuyfinds.io (src/lib/weidian-link.ts); invite-code options are extension-only.
 
 export const LITBUY_INVITE_CODE = "SMKS";
 
@@ -46,21 +46,49 @@ const UNSUPPORTED = [
  *   | { ok: false, reason: "unsupported", platform: "Taobao" | "Tmall" | "1688" }} LinkConversion
  */
 
+const CODE_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
+const REFERRAL_PARAM = /[?&#](invitecode|invite_code|affcode|aff_code|aff|ref|referral|partnercode)=([^&#\s]+)/i;
+
 /**
- * Pasted Weidian or agent link → LitBuy product link with the invite code.
+ * Referral or invite code already in a pasted link, or null.
+ * `appliesToLitBuy` is true when it is a LitBuy link's own invite code (which a converter should keep).
  * @param {string} input
+ * @returns {{ param: string, value: string, appliesToLitBuy: boolean } | null}
+ */
+export function findReferralCode(input) {
+  const text = input.trim();
+  const match = text.match(REFERRAL_PARAM);
+  if (!match) return null;
+  let value = match[2];
+  try {
+    value = decodeURIComponent(value);
+  } catch {
+    return null;
+  }
+  if (!CODE_PATTERN.test(value)) return null;
+  const appliesToLitBuy =
+    /^(https?:\/\/)?([\w-]+\.)*litbuy\.com\//i.test(text) && /^invite_?code$/i.test(match[1]);
+  return { param: match[1], value, appliesToLitBuy };
+}
+
+/**
+ * Pasted Weidian or agent link → LitBuy product link.
+ * `inviteCode` defaults to LITBUY_INVITE_CODE; pass null or "" for a link without any code.
+ * @param {string} input
+ * @param {{ inviteCode?: string | null }} [options]
  * @returns {LinkConversion}
  */
-export function convertToLitBuyLink(input) {
+export function convertToLitBuyLink(input, { inviteCode = LITBUY_INVITE_CODE } = {}) {
   const text = input.trim();
   if (!text) return { ok: false, reason: "empty" };
 
   const itemId = extractWeidianItemId(text);
   if (itemId) {
+    const code = inviteCode && CODE_PATTERN.test(inviteCode) ? inviteCode : null;
     return {
       ok: true,
       itemId,
-      url: `https://litbuy.com/product/weidian/${itemId}?inviteCode=${LITBUY_INVITE_CODE}`,
+      url: `https://litbuy.com/product/weidian/${itemId}` + (code ? `?inviteCode=${code}` : ""),
     };
   }
 

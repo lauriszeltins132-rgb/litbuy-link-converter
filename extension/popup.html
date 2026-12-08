@@ -2,20 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>LitBuy Link Converter</title>
+  <meta name="color-scheme" content="light dark">
+  <title>LitBuyFinds Link Converter</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1>LitBuy Link Converter</h1>
-  <label for="input">Weidian or agent link</label>
-  <textarea id="input" rows="3" placeholder="https://weidian.com/item.html?itemID=…"></textarea>
-  <p id="status" role="status" aria-live="polite"></p>
-  <div class="row">
-    <button id="open" type="button" disabled>Open on LitBuy</button>
-    <button id="copy" type="button" disabled>Copy link</button>
-  </div>
-  <p class="note">Weidian items only. Links include the LitBuyFinds invite code <strong>SMKS</strong>, which may earn us a referral reward at no cost to you. Nothing is collected or sent anywhere.</p>
-  <p class="note"><a href="https://litbuyfinds.io/guides/how-to-use-litbuy-agent-links" target="_blank" rel="noopener">How it works</a></p>
+  <header class="top">
+    <img src="icons/48.png" width="28" height="28" alt="">
+    <div class="brand">
+      <strong>LitBuyFinds</strong>
+      <span>Link Converter</span>
+    </div>
+    <a class="site" href="https://litbuyfinds.io/?utm_source=extension&amp;utm_medium=popup" target="_blank" rel="noopener">litbuyfinds.io<span aria-hidden="true"> ↗</span></a>
+  </header>
+
+  <main>
+    <div class="label-row">
+      <label for="input">Weidian or agent item link</label>
+      <span id="source" class="chip" hidden>From this tab</span>
+    </div>
+    <textarea id="input" rows="3" spellcheck="false" autocomplete="off" placeholder="https://weidian.com/item.html?itemID=…"></textarea>
+
+    <section id="result" class="result" data-state="idle" aria-live="polite">
+      <p id="message" class="message">Paste a link, or open this on a Weidian or agent item page.</p>
+      <div id="output" class="output" hidden>
+        <code id="url" class="url" tabindex="0"></code>
+        <p id="notice" class="notice" hidden></p>
+        <div class="actions">
+          <button id="open" class="btn primary" type="button">Open on LitBuy</button>
+          <button id="copy" class="btn" type="button">Copy link</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="code">
+      <label class="switch">
+        <input id="include" type="checkbox" role="switch" checked>
+        <span class="track" aria-hidden="true"></span>
+        <span>Add invite code <b>SMKS</b></span>
+      </label>
+      <p class="fine">New LitBuy users who register with SMKS can claim LitBuy's shipping discount. It may also earn LitBuyFinds a referral reward, at no cost to you. Existing LitBuy invite codes are kept unless you change them.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="browse" href="https://litbuyfinds.io/?utm_source=extension&amp;utm_medium=popup" target="_blank" rel="noopener">Browse 2,400+ finds on LitBuyFinds.io <span aria-hidden="true">→</span></a>
+    <p class="fine">Unofficial tool, not affiliated with LitBuy or Weidian. Weidian items only. Nothing you enter leaves your browser.</p>
+  </footer>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

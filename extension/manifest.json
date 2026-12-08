@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "LitBuy Link Converter",
-  "short_name": "LitBuy Links",
-  "version": "1.0.0",
-  "description": "Turn a Weidian or shopping-agent item link into a LitBuy product link. Includes the LitBuyFinds invite code SMKS.",
-  "homepage_url": "https://litbuyfinds.io/guides/how-to-use-litbuy-agent-links",
+  "name": "LitBuyFinds Link Converter",
+  "short_name": "LitBuyFinds Links",
+  "version": "1.1.0",
+  "description": "Unofficial tool: turn a Weidian or shopping-agent item link into a LitBuy product link. Optional, disclosed invite code.",
+  "homepage_url": "https://github.com/lauriszeltins132-rgb/litbuy-link-converter",
   "permissions": ["activeTab"],
   "action": {
     "default_title": "Convert to a LitBuy link",
@@ -15,8 +15,9 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "litbuy-link-converter@litbuyfinds.io",
-      "strict_min_version": "128.0",
+      "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
-    }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
   }
 }

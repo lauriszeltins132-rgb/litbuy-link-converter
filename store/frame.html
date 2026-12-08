@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Test/screenshot harness (not shipped): loads the real popup with a stubbed chrome.tabs.
+     ?tab=<url> simulates the active tab; ?input=<text> pre-fills manual input. -->
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const t = Date.now();
+  let html = (await (await fetch("../extension/popup.html", { cache: "no-store" })).text())
+    .replace("popup.css", "popup.css?t=" + t).replace("popup.js", "popup.js?t=" + t);
+  const stub = `<base href="../extension/"><script>
+    window.__opened = [];
+    window.chrome = { tabs: {
+      query: (_, cb) => cb(${JSON.stringify(q.get("tab") ? [{ url: q.get("tab") }] : [{}])}),
+      create: ({ url }) => window.__opened.push(url),
+    } };
+    window.close = () => (window.__closed = true);
+    ${q.has("fresh") ? "localStorage.clear();" : ""}
+    ${q.has("off") ? "localStorage.setItem('includeInviteCode', 'false');" : ""}
+  <\/script>`;
+  html = html.replace("<head>", "<head>" + stub);
+  if (q.get("input")) {
+    html = html.replace("</body>", `<script type="module">const i=document.getElementById("input");i.value=${JSON.stringify(q.get("input"))};i.dispatchEvent(new Event("input"));<\/script></body>`);
+  }
+  document.open(); document.write(html); document.close();
+})();
+</script>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { convertToLitBuyLink, LITBUY_INVITE_CODE } from "./index.js";
+import { convertToLitBuyLink, findReferralCode, LITBUY_INVITE_CODE } from "./index.js";
 
 const ID = "7908673244";
 const W = `https://weidian.com/item.html?itemID=${ID}`;
@@ -43,4 +43,23 @@ test("extension/converter.js is an exact copy of index.js", async () => {
   const { readFile } = await import("node:fs/promises");
   assert.equal(await readFile("extension/converter.js", "utf8"), await readFile("index.js", "utf8"),
     "run `npm run pack` after changing index.js");
+});
+
+test("inviteCode option: custom, none, and invalid values", () => {
+  const base = `https://litbuy.com/product/weidian/${ID}`;
+  assert.equal(convertToLitBuyLink(W, { inviteCode: "ABC_1" }).url, `${base}?inviteCode=ABC_1`);
+  assert.equal(convertToLitBuyLink(W, { inviteCode: null }).url, base);
+  assert.equal(convertToLitBuyLink(W, { inviteCode: "" }).url, base);
+  assert.equal(convertToLitBuyLink(W, { inviteCode: "x&evil=1" }).url, base);
+});
+
+test("findReferralCode reports existing codes and whether they belong to LitBuy", () => {
+  assert.equal(findReferralCode(W), null);
+  assert.deepEqual(findReferralCode(`https://litbuy.com/product/weidian/${ID}?inviteCode=OTHER`),
+    { param: "inviteCode", value: "OTHER", appliesToLitBuy: true });
+  assert.deepEqual(findReferralCode(`https://www.kakobuy.com/item/details?url=${encodeURIComponent(W)}&affcode=abc`),
+    { param: "affcode", value: "abc", appliesToLitBuy: false });
+  assert.equal(findReferralCode("https://litbuy.com/x?inviteCode=%3Cscript%3E"), null);
+  assert.deepEqual(findReferralCode("https://evil-litbuy.com.example/x?inviteCode=A"),
+    { param: "inviteCode", value: "A", appliesToLitBuy: false });
 });

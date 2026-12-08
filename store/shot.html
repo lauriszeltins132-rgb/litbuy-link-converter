@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Store screenshot composition (not shipped). ?title=&sub=&frame=<frame.html query>&w=1280&h=800 -->
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark">
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../extension/fonts/PlusJakartaSans-latin.woff2") format("woff2"); font-weight: 200 800; }
+:root { --bg: #F2F1ED; --fg: #1A1916; --muted: #65635C; --accent: #7CB518; --glow: rgba(124,181,24,.18); --card: #FFFFFF; --border: #D8D6D0; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0B0B0D; --fg: #F2F1ED; --muted: #9C9A92; --accent: #D4FF3C; --glow: rgba(212,255,60,.13); --card: #0B0B0D; --border: #2A2A2F; } }
+html, body { margin: 0; }
+body { width: var(--w); height: var(--h); overflow: hidden; background: radial-gradient(900px 600px at 78% 40%, var(--glow), transparent 70%), var(--bg);
+  color: var(--fg); font-family: "Plus Jakarta Sans", system-ui, sans-serif; display: flex; align-items: center; gap: 72px; padding: 0 88px; box-sizing: border-box; }
+.copy { flex: 1; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; margin-bottom: 36px; }
+.brand img { width: 44px; height: 44px; border-radius: 10px; }
+h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 20px; font-weight: 800; }
+h1 em { font-style: normal; color: var(--accent); }
+@media (prefers-color-scheme: light) { h1 em { color: #5E8C0E; } }
+p { font-size: 21px; line-height: 1.5; color: var(--muted); margin: 0; max-width: 520px; }
+.badge { display: inline-block; margin-top: 30px; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.popup { flex: none; width: calc(380px * var(--s)); height: calc(var(--ph) * var(--s)); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35), 0 0 0 1px var(--border); background: var(--card); }
+iframe { width: 380px; height: var(--ph); border: 0; transform: scale(var(--s)); transform-origin: 0 0; display: block; }
+/* small promo tile */
+body.tile { gap: 0; padding: 0 34px; justify-content: flex-start; }
+body.tile .brand { margin: 0 0 14px; font-size: 18px; }
+body.tile .brand img { width: 40px; height: 40px; }
+body.tile h1 { font-size: 30px; margin: 0 0 8px; }
+body.tile p { font-size: 15px; }
+</style></head>
+<body>
+<div class="copy">
+  <div class="brand"><img src="../extension/icons/128.png" alt="">LitBuyFinds Link Converter</div>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <span class="badge" id="badge">Unofficial · Free · Open source · No data collected</span>
+</div>
+<div class="popup" id="popup"><iframe id="frame"></iframe></div>
+<script>
+const q = new URLSearchParams(location.search);
+const w = +(q.get("w") || 1280), h = +(q.get("h") || 800);
+document.body.style.setProperty("--w", w + "px");
+document.body.style.setProperty("--h", h + "px");
+document.body.style.setProperty("--s", q.get("s") || "1.38");
+document.body.style.setProperty("--ph", (q.get("ph") || "490") + "px");
+document.getElementById("title").innerHTML = q.get("title") || "";
+document.getElementById("sub").textContent = q.get("sub") || "";
+if (q.has("tile")) {
+  document.body.classList.add("tile");
+  document.getElementById("popup").remove();
+  document.getElementById("badge").remove();
+} else {
+  const frame = document.getElementById("frame");
+  frame.src = "frame.html?" + (q.get("frame") || "fresh=1");
+  // Fit the popup's real height into the canvas (max 88% of it).
+  setTimeout(() => {
+    const ph = frame.contentDocument.body.scrollHeight;
+    document.body.style.setProperty("--ph", ph + "px");
+    document.body.style.setProperty("--s", Math.min(1.38, (h * 0.88) / ph).toFixed(3));
+  }, 900);
+}
+</script>
+</body></html>
